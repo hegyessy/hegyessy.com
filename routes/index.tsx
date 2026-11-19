@@ -25,8 +25,8 @@ export default function Home(props: PageProps) {
           Jason Hegyessy
         </span>
         <span class="font-normal ml-1 text-2xl">
-          is a software designer and developer with 15 years of experience
-          designing easy to use enterprise scale web and mobile apps.
+          is a software designer and developer with 17 years of experience
+          designing enterprise scale web and mobile apps.
         </span>
       </header>
       <section id="work-history" class="">
