@@ -1,0 +1,8 @@
+{application, homepage, [
+    {description, "hegyessy.com"},
+    {vsn, "0.1.0"},
+    {modules, []},
+    {registered, []},
+    {applications, [kernel, stdlib, zev, zev_content, zev_frontmatter, zev_markdown, zev_static]},
+    {mod, {zev_application, homepage}}
+]}.

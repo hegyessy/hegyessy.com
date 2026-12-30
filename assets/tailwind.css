@@ -1,0 +1,51 @@
+@import "tailwindcss" source(none);
+@source "../priv/views";
+@source "../src";
+
+@theme {
+  --font-serif: "Equity Web", "Equity A", Georgia, serif;
+  --color-primary: #f34213;
+  --color-paper: #e7decd;
+  --color-ink: #2e2e3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #ff653c;
+    --color-paper: #202023;
+    --color-ink: #f0ebe1;
+  }
+}
+
+@layer base {
+  a:hover { color: var(--color-primary); }
+}
+
+@layer components {
+  .invitation {
+    @apply text-2xl py-12;
+    h1 { @apply text-primary font-bold mb-2; }
+    header p { @apply mb-4; }
+    hr { @apply bg-primary border-0 h-1 my-8; }
+    address { @apply not-italic mb-2; }
+    img { @apply w-1/2 mb-2; }
+    h2 { @apply text-base font-bold; }
+    h2 + p { @apply text-base; }
+    details { @apply mb-2; }
+    summary { @apply italic cursor-pointer mb-2; }
+    details p { @apply pl-6 text-lg mb-2; }
+    p a { @apply underline; }
+  }
+
+  .post {
+    @apply text-lg break-words;
+    h1 { @apply text-primary text-3xl font-bold; }
+    h2, h3 { @apply mt-6 text-xl font-bold; }
+    p, ul, ol, pre, blockquote, img { @apply my-4; }
+    a { @apply underline; }
+    ul { @apply list-disc pl-6; }
+    ol { @apply list-decimal pl-6; }
+    blockquote { @apply pl-4 border-l-2; }
+    pre { @apply overflow-x-auto; }
+  }
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+if command -v escript >/dev/null; then
+    exec escript render-build.escript
+fi
+
+# Render's static builder lacks escript. Keep OTP outside the published tree.
+otp=OTP-28.5.0.11
+sha256=52b4f164afb4b6d5e747259c3d9e133141e33ae81fd2c2ce3a8e3b9320023970
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+curl -fsSL --retry 3 "https://builds.hex.pm/builds/otp/amd64/ubuntu-22.04/$otp.tar.gz" -o "$tmp/otp.tar.gz"
+echo "$sha256  $tmp/otp.tar.gz" | sha256sum -c -
+tar -xzf "$tmp/otp.tar.gz" -C "$tmp"
+(cd "$tmp/$otp" && ./Install -minimal "$PWD")
+"$tmp/$otp/bin/escript" render-build.escript

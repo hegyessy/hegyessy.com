@@ -1,0 +1,17 @@
+<h1 class="py-6 text-2xl">
+  <strong class="text-primary">Jason Hegyessy</strong> is a software designer and developer with
+  17 years of experience designing enterprise scale web and mobile apps.
+</h1>
+{{#data.has_posts}}<a class="inline-block mb-6 underline" href="/blog">Blog</a>{{/data.has_posts}}
+<section id="work-history" class="pb-6">
+  <h2 class="font-bold text-xl text-primary mb-2">Work History</h2>
+  <ol>
+    {{#data.jobs}}
+    <li class="mb-4">
+      <span>{{date}}</span><br>
+      <strong>{{title}}</strong>
+      <p>{{description}}</p>
+    </li>
+    {{/data.jobs}}
+  </ol>
+</section>

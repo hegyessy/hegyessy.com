@@ -1,12 +1,21 @@
-# dotenv environment variable files
+_build/
+_checkouts/
+.rebar3/
+erl_crash.dump
+*.beam
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
+/priv/static/built/tailwind.css
+/_build/tailwind/
+
 .DS_Store
 .DS_File
-# Fresh build directory
-_fresh/
-# npm dependencies
 node_modules/
+_fresh/
+*.woff*
+*.otf
+*.ttf
+
+.playwright-cli/
+output/playwright/
