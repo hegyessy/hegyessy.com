@@ -19,8 +19,8 @@ trap 'rm -rf "$stage"' EXIT
 git clone --quiet --depth 1 --single-branch --branch render --no-checkout "$(git remote get-url origin)" "$stage"
 git -C "$stage" read-tree HEAD
 cp -R _build/public "$stage/public"
-cp bin/render-build.escript "$stage/"
-git -C "$stage" add -A -- public render-build.escript
+cp bin/render-build bin/render-build.escript "$stage/"
+git -C "$stage" add -A -- public render-build render-build.escript
 if git -C "$stage" diff --cached --quiet; then
     echo "Render branch is up to date."
     exit 0

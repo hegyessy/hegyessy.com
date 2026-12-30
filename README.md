@@ -53,8 +53,13 @@ Render watches that branch. It doesn't need access to Zev.
 Render Static Site settings
 
 - Branch `render`
-- Build command `escript render-build.escript`
+- Build command `./render-build`
 - Publish directory `public`
+
+The launcher uses an installed `escript` when available. On Render’s Linux
+static builder it can download a pinned Erlang/OTP release from Hex, verify
+its SHA-256 checksum and unpack it outside `public` for this build only.
+`render-build.escript` installs the fonts and updates the stylesheet.
 
 ## Equity
 
