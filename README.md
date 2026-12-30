@@ -53,7 +53,7 @@ Render watches that branch. It doesn't need access to Zev.
 Render Static Site settings
 
 - Branch `render`
-- Build command `python3 render-build.py`
+- Build command `escript render-build.escript`
 - Publish directory `public`
 
 ## Equity
