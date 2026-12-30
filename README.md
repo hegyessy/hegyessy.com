@@ -45,10 +45,20 @@ Keep private writing outside Git.
 
 ## Publish
 
-Commit and push your source changes, then run `bin/publish` from a clean
-checkout. It tests and exports the site locally, then pushes only the
-static output and font installer to the separate `render` branch.
-Render watches that branch. It doesn't need access to Zev.
+Push to `master` to publish. [GitHub Actions](https://github.com/hegyessy/hegyessy.com/actions/workflows/deploy.yml)
+runs `bin/publish`, which tests the site, exports it and pushes the generated
+files and font installer to `render`. Render deploys that branch automatically.
+The `SOURCE_COMMIT` file on `render` identifies the source revision and stays
+outside the web root. Check Render's deploy log for the final hosting status.
+
+Only `master` can use the `render-publish` GitHub environment. Its
+`ZEV_DEPLOY_KEY` secret matches a read-only deploy key on `hegyessy/zev`.
+The workflow uses it for dependency fetching and uses GitHub's built-in
+token to push to this repository. The Equity variables stay on Render.
+
+To retry, run **Publish to Render** on `master` in Actions. If the same
+revision is already on `render`, retry the deploy in Render instead.
+For a local check without publishing, run `bin/zev test` and `bin/export`.
 
 Render Static Site settings
 

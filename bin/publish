@@ -20,7 +20,9 @@ git clone --quiet --depth 1 --single-branch --branch render --no-checkout "$(git
 git -C "$stage" read-tree HEAD
 cp -R _build/public "$stage/public"
 cp bin/render-build bin/render-build.escript "$stage/"
-git -C "$stage" add -A -- public render-build render-build.escript
+# Record the source revision outside the web root, even for content-identical builds.
+git rev-parse HEAD > "$stage/SOURCE_COMMIT"
+git -C "$stage" add -A -- public render-build render-build.escript SOURCE_COMMIT
 if git -C "$stage" diff --cached --quiet; then
     echo "Render branch is up to date."
     exit 0
