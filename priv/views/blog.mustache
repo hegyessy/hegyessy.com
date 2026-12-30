@@ -1,0 +1,12 @@
+<section class="py-8">
+  <a href="/" class="underline">Jason Hegyessy</a>
+  <h1 class="my-6 text-2xl font-bold text-primary">Blog</h1>
+  {{#data.posts}}
+  <article class="mb-6">
+    <time>{{date}}</time>
+    <h2 class="text-xl font-bold"><a class="underline" href="{{url}}">{{title}}</a></h2>
+    <p>{{description}}</p>
+  </article>
+  {{/data.posts}}
+  {{^data.posts}}<p>No posts yet.</p>{{/data.posts}}
+</section>

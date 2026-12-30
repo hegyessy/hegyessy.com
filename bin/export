@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+bin/zev build
+erl -noshell -pa _build/default/lib/*/ebin _build/default/lib/*/apps/*/ebin -eval '
+    Out = "_build/public",
+    zev:export(homepage, Out, #{pages => [~"/", ~"/rsvp"], collections => [posts]}),
+    %% Only successful responses belong in the export. Render serves 404.html separately.
+    App = zev:compile(homepage, #{request_log => false}),
+    #{status := 404, body := Body} = zev_web:handle(App, zev_web:request(get, ~"/missing")),
+    ok = file:write_file(filename:join(Out, "404.html"), Body),
+    halt().'

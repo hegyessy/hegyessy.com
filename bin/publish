@@ -1,0 +1,29 @@
+#!/bin/sh
+# Publish a fresh Zev export to the dedicated Render branch.
+set -eu
+cd "$(dirname "$0")/.."
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Commit the source changes before publishing." >&2
+    exit 1
+fi
+bin/zev test
+bin/export
+
+# Only the built pages and the font installer go to the hosting branch.
+if find _build/public -type f \( -iname '*.woff*' -o -iname '*.ttf' -o -iname '*.otf' \) | grep -q .; then
+    echo "Remove font files from the export. Render supplies Equity." >&2
+    exit 1
+fi
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+git clone --quiet --depth 1 --single-branch --branch render --no-checkout "$(git remote get-url origin)" "$stage"
+git -C "$stage" read-tree HEAD
+cp -R _build/public "$stage/public"
+cp bin/render-build.py "$stage/"
+git -C "$stage" add -A -- public render-build.py
+if git -C "$stage" diff --cached --quiet; then
+    echo "Render branch is up to date."
+    exit 0
+fi
+git -C "$stage" commit -m "Publish site from $(git rev-parse --short HEAD)"
+git -C "$stage" push origin HEAD:render

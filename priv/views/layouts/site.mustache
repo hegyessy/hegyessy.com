@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{data.title}}{{^data.title}}404 - Page not found{{/data.title}}</title>
+  {{#data.description}}<meta name="description" content="{{data.description}}">{{/data.description}}
+  <link rel="stylesheet" href="/static/built/tailwind.css">
+  {{{head}}}
+</head>
+<body class="bg-paper text-ink font-serif px-6">
+  <main class="mx-auto max-w-[64ch]">
+    {{#data.index_url}}
+    <article class="post py-8">
+      <a href="{{data.index_url}}" class="underline">Blog</a>
+      <time class="block mt-6">{{data.date}}</time>
+      {{{content}}}
+    </article>
+    {{/data.index_url}}
+    {{^data.index_url}}{{{content}}}{{/data.index_url}}
+  </main>
+</body>
+</html>
