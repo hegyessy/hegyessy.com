@@ -20,13 +20,11 @@ main(Args) ->
     halt(zev_cli:run(Args, Package)).
 
 dependency(Root, Args) ->
-    %% git_subdir keeps the package's repository-relative directory inside its checkout.
     %% Do not substitute a global CLI: this launcher must plan with the exact
     %% version pinned by the project, including before a dry run.
-    Package = filename:join(Root, "_build/default/lib/zev_cli/apps/zev_cli"),
-    case filelib:is_file(filename:join(Package, "src/zev_cli.erl")) of
-        true -> Package;
-        false ->
+    case installed(Root) of
+        {ok, Package} -> Package;
+        none ->
             case Args of
                 ["doctor" | _] -> fail("This project's pinned CLI is not cached. Doctor will not fetch dependencies. Run the globally installed zev doctor to inspect this project, or run rebar3 get-deps separately.");
                 _ -> ok
@@ -37,10 +35,19 @@ dependency(Root, Args) ->
                 false -> ok
             end,
             fetch(Root),
-            case filelib:is_file(filename:join(Package, "src/zev_cli.erl")) of
-                true -> Package;
-                false -> fail("Cannot find zev_cli after fetching dependencies. Check rebar.config.")
+            case installed(Root) of
+                {ok, Package} -> Package;
+                none -> fail("Cannot find zev_cli after fetching dependencies. Check rebar.config.")
             end
+    end.
+
+%% A Git dependency keeps its repository-relative directory; a package does not.
+installed(Root) ->
+    Library = filename:join(Root, "_build/default/lib/zev_cli"),
+    case [P || P <- [Library, filename:join(Library, "apps/zev_cli")],
+            filelib:is_file(filename:join(P, "src/zev_cli.erl"))] of
+        [Package | _] -> {ok, Package};
+        [] -> none
     end.
 
 fetch(Root) ->
@@ -54,8 +61,8 @@ fetch(Root) ->
                 {Port, {exit_status, Status}} ->
                     io:put_chars(standard_error,
                         "zev: Dependency bootstrap failed. Review the Git/Rebar detail above. "
-                        "Likely causes include blocked network access, missing repository permission, "
-                        "or SSH credentials that cannot authenticate to GitHub.\n"),
+                        "Likely causes include blocked network access, an unreachable package registry, "
+                        "missing repository permission, or SSH credentials that cannot authenticate to GitHub.\n"),
                     halt(Status)
             end
     end.
