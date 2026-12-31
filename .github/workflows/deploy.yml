@@ -27,20 +27,6 @@ jobs:
           otp-version: '28'
           rebar3-version: '3.28.1'
 
-      - name: Fetch locked dependencies with read-only Zev access
-        env:
-          ZEV_DEPLOY_KEY: ${{ secrets.ZEV_DEPLOY_KEY }}
-        run: |
-          umask 077
-          tmp=$(mktemp -d)
-          trap 'rm -rf "$tmp"' EXIT
-          printf '%s\n' "$ZEV_DEPLOY_KEY" > "$tmp/key"
-          unset ZEV_DEPLOY_KEY
-          # GitHub's published Ed25519 host key
-          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$tmp/known_hosts"
-          export GIT_SSH_COMMAND="ssh -i $tmp/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$tmp/known_hosts"
-          rebar3 get-deps
-
       - name: Test, export and push the render branch
         env:
           GH_TOKEN: ${{ github.token }}
