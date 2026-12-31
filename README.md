@@ -1,14 +1,13 @@
 # hegyessy.com
 
-Zev 0.10 renders the résumé, the invitation at `/rsvp` and a Markdown blog.
+Zev 0.11 renders the résumé, the invitation at `/rsvp` and a Markdown blog.
 Tailwind 4 builds the stylesheet. Render hosts the static export.
 
 ## Run and test
 
-Install Erlang/OTP 28 or newer and rebar3. The first build needs GitHub SSH
-access to the private `hegyessy/zev` repository and downloads the pinned
-Tailwind compiler. On macOS with Homebrew's versioned OTP 28, add
-`export PATH="$(brew --prefix erlang@28)/bin:$PATH"` to your shell.
+Install Erlang/OTP 28 or newer and rebar3. The first build downloads the Zev
+packages and the pinned Tailwind compiler. On macOS with Homebrew's versioned
+OTP 28, add `export PATH="$(brew --prefix erlang@28)/bin:$PATH"` to your shell.
 
 ```sh
 bin/zev server --no-shell    # http://127.0.0.1:8080
@@ -51,10 +50,9 @@ files and font installer to `render`. Render deploys that branch automatically.
 The `SOURCE_COMMIT` file on `render` identifies the source revision and stays
 outside the web root. Check Render's deploy log for the final hosting status.
 
-Only `master` can use the `render-publish` GitHub environment. Its
-`ZEV_DEPLOY_KEY` secret matches a read-only deploy key on `hegyessy/zev`.
-The workflow uses it for dependency fetching and uses GitHub's built-in
-token to push to this repository. The Equity variables stay on Render.
+Only `master` can use the `render-publish` GitHub environment. The workflow
+uses GitHub's built-in token to push to this repository. The Equity variables
+stay on Render.
 
 To retry, run **Publish to Render** on `master` in Actions. If the same
 revision is already on `render`, retry the deploy in Render instead.

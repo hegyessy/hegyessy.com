@@ -5,8 +5,8 @@ main([]) ->
     Root = filename:dirname(filename:dirname(filename:absname(escript:script_name()))),
     BuildRoot = ancestor(Root),
     Sources = [filename:join(BuildRoot, "apps/zev_tailwind/src/zev_tailwind.erl") |
-        filelib:wildcard(filename:join(BuildRoot,
-            "_build/*/lib/zev_tailwind/apps/zev_tailwind/src/zev_tailwind.erl"))],
+        lists:append([filelib:wildcard(filename:join([BuildRoot, "_build/*/lib/zev_tailwind", Path])) ||
+            Path <- ["src/zev_tailwind.erl", "apps/zev_tailwind/src/zev_tailwind.erl"]])],
     case [P || P <- Sources, filelib:is_regular(P)] of
         [Source | _] ->
             case compile:file(Source, [binary, report_errors, report_warnings, warnings_as_errors]) of
